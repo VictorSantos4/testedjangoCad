@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+    <h1>Login</h1>
+
+    {% if messages %}
+      <ul>
+        {% for message in messages %}
+          <li 
+            {% if message.tags %} class="{{ message.tags }}" {% endif %}
+          >
+            {{ message }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <form action="/login/" method="post">
+        {% csrf_token %}
+        <label for="nome">Usuário</label>
+        <input type="text" name="nome" required><br><br>
+
+        <label for="senha">Senha</label>
+        <input type="password" name="senha" required><br><br>
+
+        <input type="submit" value="Entrar">
+    </form>
+</body>
+</html>
